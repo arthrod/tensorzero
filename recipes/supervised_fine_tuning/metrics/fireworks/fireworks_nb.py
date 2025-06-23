@@ -19,6 +19,7 @@
 
 # %%
 import os
+from security import safe_command
 
 CLICKHOUSE_URL = os.getenv("TENSORZERO_CLICKHOUSE_URL")
 
@@ -487,7 +488,7 @@ if NUM_EPOCHS is not None:
 
 print("Command: ", " ".join(command))
 
-result = subprocess.run(command, capture_output=True)
+result = safe_command.run(subprocess.run, command, capture_output=True)
 
 if result.returncode != 0:
     print(result.stderr.decode("utf-8"))
@@ -503,7 +504,7 @@ while True:
 
     try:
         command = ["firectl", "get", "sftj", job_id]
-        result = subprocess.run(command, capture_output=True)
+        result = safe_command.run(subprocess.run, command, capture_output=True)
         stdout = result.stdout.decode("utf-8")
         print(stdout)
     except Exception as e:
@@ -537,7 +538,7 @@ model_id
 # %%
 command = ["firectl", "deploy", model_id]
 print(" ".join(command))
-result = subprocess.run(command, capture_output=True)
+result = safe_command.run(subprocess.run, command, capture_output=True)
 if result.returncode != 0:
     print(result.stderr.decode("utf-8"))
 else:
@@ -548,7 +549,7 @@ else:
 # %%
 def get_model_identifier(model_id: str) -> str:
     command = ["firectl", "get", "model", model_id]
-    result = subprocess.run(command, capture_output=True)
+    result = safe_command.run(subprocess.run, command, capture_output=True)
     stdout = result.stdout.decode("utf-8")
     for line in stdout.splitlines():
         if line.strip().startswith("Name:"):

@@ -1,4 +1,5 @@
 import modal
+from security import safe_command
 
 cuda_version = "12.8.0"
 flavor = "devel"
@@ -61,4 +62,4 @@ def sglang_inference():
         str(SGLANG_PORT),
     ]
 
-    subprocess.Popen(" ".join(cmd), shell=True)
+    safe_command.run(subprocess.Popen, " ".join(cmd), shell=True)

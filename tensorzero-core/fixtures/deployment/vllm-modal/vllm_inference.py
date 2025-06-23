@@ -1,4 +1,5 @@
 import modal
+from security import safe_command
 
 vllm_image = (
     modal.Image.debian_slim(python_version="3.12")
@@ -55,4 +56,4 @@ def vllm_inference():
         "half",
     ]
 
-    subprocess.Popen(" ".join(cmd), shell=True)
+    safe_command.run(subprocess.Popen, " ".join(cmd), shell=True)
