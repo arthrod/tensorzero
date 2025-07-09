@@ -17,6 +17,8 @@
 #
 
 # %%
+from security import safe_requests
+
 CONFIG_PATH = "../../../../examples/data-extraction-ner/config/tensorzero.toml"
 
 FUNCTION_NAME = "extract_entities"
@@ -539,7 +541,7 @@ while True:
     clear_output(wait=True)
 
     try:
-        job_status = requests.get(
+        job_status = safe_requests.get(
             f"https://api.together.xyz/v1/fine-tunes/{fine_tune_id}",
             headers={
                 "accept": "application/json",

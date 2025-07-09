@@ -13,6 +13,7 @@ import time
 from pathlib import Path
 
 import requests
+from security import safe_requests
 
 # cd to directory of this file
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -73,7 +74,7 @@ def download_file(filename, remote_etag):
     for i in range(RETRIES):
         try:
             url = f"{R2_BUCKET}/{filename}"
-            response = requests.get(url, stream=True)
+            response = safe_requests.get(url, stream=True)
             response.raise_for_status()
 
             local_file = S3_FIXTURES_DIR / filename
