@@ -12,7 +12,7 @@ def invocations():
         "http://localhost:11434/v1/chat/completions",
         data=flask.request.data,
         stream=True,
-    )
+    timeout=60)
 
     def generate():
         for line in resp.iter_lines():

@@ -13,7 +13,7 @@ def invocations():
         data=flask.request.data,
         headers=flask.request.headers,
         stream=True,
-    )
+    timeout=60)
 
     def generate():
         for line in resp.iter_lines():
@@ -25,7 +25,7 @@ def invocations():
 @app.route("/ping", methods=["GET"])
 def ping():
     try:
-        resp = requests.get("http://localhost:8081/ping")
+        resp = requests.get("http://localhost:8081/ping", timeout=60)
         return flask.Response(
             response=resp.text, status=resp.status_code, mimetype="application/json"
         )

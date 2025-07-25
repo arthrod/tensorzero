@@ -469,7 +469,7 @@ headers = {
     "authorization": f"Bearer {os.environ['TOGETHER_API_KEY']}",
 }
 
-response = requests.post(url, json=payload, headers=headers)
+response = requests.post(url, json=payload, headers=headers, timeout=60)
 print("Response status: ", response.status_code)
 print("Response body: ")
 print(response.text)
@@ -493,7 +493,7 @@ while True:
                 "accept": "application/json",
                 "authorization": f"Bearer {os.environ['TOGETHER_API_KEY']}",
             },
-        ).json()
+        timeout=60).json()
         pprint(job_status)
         print("Status: ", job_status["status"])
         if job_status["status"] in ("completed", "failed", "cancelled"):

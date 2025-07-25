@@ -63,7 +63,7 @@ def calculate_etag(file_path):
 
 def get_remote_etag(filename):
     """Get ETag from R2 bucket."""
-    response = requests.head(f"{R2_BUCKET}/{filename}")
+    response = requests.head(f"{R2_BUCKET}/{filename}", timeout=60)
     return response.headers.get("ETag", "").strip('"')
 
 
@@ -73,7 +73,7 @@ def download_file(filename, remote_etag):
     for i in range(RETRIES):
         try:
             url = f"{R2_BUCKET}/{filename}"
-            response = requests.get(url, stream=True)
+            response = requests.get(url, stream=True, timeout=60)
             response.raise_for_status()
 
             local_file = S3_FIXTURES_DIR / filename
