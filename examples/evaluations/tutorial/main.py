@@ -1,7 +1,7 @@
 import asyncio
-import random
 
 from tensorzero import AsyncTensorZeroGateway
+import secrets
 
 
 async def generate_haiku(t0, topic, semaphore):
@@ -30,7 +30,7 @@ async def generate_haiku(t0, topic, semaphore):
 
 async def main():
     # Set the random seed for reproducibility
-    random.seed(0)
+    secrets.SystemRandom().seed(0)
 
     # Build the TensorZero Gateway client
     t0 = await AsyncTensorZeroGateway.build_http(
@@ -40,7 +40,7 @@ async def main():
     # Load the topics to generate haikus for
     with open("data/nounlist.txt", "r") as f:
         topics = f.read().splitlines()
-        random.shuffle(topics)
+        secrets.SystemRandom().shuffle(topics)
         topics = topics[:100]
 
     # Create a semaphore to limit concurrent requests
