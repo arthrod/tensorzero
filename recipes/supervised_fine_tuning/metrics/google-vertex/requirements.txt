@@ -7,8 +7,6 @@ anyio==4.9.0
     #   google-genai
     #   httpx
     #   jupyter-server
-appnope==0.1.4
-    # via ipykernel
 argon2-cffi==25.1.0
     # via jupyter-server
 argon2-cffi-bindings==21.2.0
@@ -27,7 +25,7 @@ babel==2.17.0
     # via jupyterlab-server
 beautifulsoup4==4.13.4
     # via nbconvert
-bleach==6.2.0
+bleach[css]==6.2.0
     # via nbconvert
 cachetools==5.5.2
     # via google-auth
@@ -63,7 +61,7 @@ fastjsonschema==2.21.1
     # via nbformat
 fqdn==1.5.1
     # via jsonschema
-google-api-core==2.25.0
+google-api-core[grpc]==2.25.0
     # via
     #   google-cloud-aiplatform
     #   google-cloud-bigquery
@@ -101,7 +99,7 @@ google-resumable-media==2.7.2
     # via
     #   google-cloud-bigquery
     #   google-cloud-storage
-googleapis-common-protos==1.70.0
+googleapis-common-protos[grpc]==1.70.0
     # via
     #   google-api-core
     #   grpc-google-iam-v1
@@ -131,11 +129,18 @@ idna==3.10
     #   httpx
     #   jsonschema
     #   requests
+importlib-metadata==8.7.1
+    # via
+    #   jupyter-client
+    #   jupyter-lsp
+    #   jupyterlab
+    #   jupyterlab-server
+    #   nbconvert
 ipykernel==6.29.5
     # via
     #   -r requirements.in
     #   jupyterlab
-ipython==8.37.0
+ipython==8.18.1
     # via ipykernel
 isoduration==20.11.0
     # via jsonschema
@@ -151,7 +156,7 @@ json5==0.12.0
     # via jupyterlab-server
 jsonpointer==3.0.0
     # via jsonschema
-jsonschema==4.24.0
+jsonschema[format-nongpl]==4.24.0
     # via
     #   jupyter-events
     #   jupyterlab-server
@@ -224,7 +229,7 @@ notebook-shim==0.2.4
     # via
     #   jupyterlab
     #   notebook
-numpy==2.2.6
+numpy==2.0.2
     # via
     #   -r requirements.in
     #   pandas
@@ -342,9 +347,7 @@ rsa==4.9.1
     # via google-auth
 send2trash==1.8.3
     # via jupyter-server
-setuptools==80.9.0
-    # via jupyterlab
-shapely==2.1.1
+shapely==2.0.7
     # via google-cloud-aiplatform
 six==1.17.0
     # via
@@ -368,7 +371,7 @@ toml==0.10.2
     # via -r requirements.in
 tomli==2.2.1
     # via jupyterlab
-tornado==6.5.1
+tornado==6.5.5
     # via
     #   ipykernel
     #   jupyter-client
@@ -404,6 +407,7 @@ typing-extensions==4.14.0
     #   mistune
     #   pydantic
     #   pydantic-core
+    #   python-json-logger
     #   referencing
     #   tensorzero
     #   typing-inspection
@@ -431,5 +435,7 @@ websocket-client==1.8.0
     # via jupyter-server
 websockets==15.0.1
     # via google-genai
+zipp==3.23.0
+    # via importlib-metadata
 zstandard==0.23.0
     # via clickhouse-connect
