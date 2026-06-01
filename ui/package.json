@@ -91,7 +91,7 @@
     "typescript": "^5.8.2",
     "vite": "^6.2.7",
     "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^3.1.1"
+    "vitest": "^4.1.0"
   },
   "overrides": {
     "react-is": "^19.0.0-rc-69d4b800-20241021"
